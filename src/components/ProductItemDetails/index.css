@@ -1,0 +1,135 @@
+/* Write your CSS here */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-details-container {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.main-product-details-container {
+  display: flex;
+  gap: 20px;
+}
+
+.main-product-img {
+  width: 400px;
+  margin-left: 120px;
+  border-radius: 20px;
+}
+
+.description-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px 20px;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-right: 30px;
+}
+
+.product-details-heading {
+  font-size: 50px;
+}
+
+.product-price {
+  font-weight: 700;
+  margin-top: 0;
+}
+
+.rating-review {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+}
+
+span {
+  font-weight: 700;
+}
+
+.product-availability {
+  margin: 16px 0px;
+}
+
+.product-brand {
+  margin: 10px 0px;
+}
+
+.number-of-products-order {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.order-count {
+  font-size: 26px;
+  margin-bottom: 32px;
+}
+
+.plus-minus-button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  font-size: 14px;
+}
+
+.add-to-cart {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+}
+
+.similar-products-container {
+  margin-left: 120px;
+  margin-top: 40px;
+}
+
+.similar-products-heading {
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.error-view-container {
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-view-img {
+  width: 500px;
+  height: 350px;
+  margin-top: 20px;
+}
+
+.continue-shopping {
+  background-color: #3b82f6;
+  border: none;
+  color: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+.similar-products-container1 {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+}
