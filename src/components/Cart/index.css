@@ -1,10 +1,136 @@
-.cart-container {
+.cart-page-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 0 24px 60px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Empty Cart */
+.cart-empty-view-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: 70vh;
+  justify-content: center;
+  padding: 60px 0;
+  text-align: center;
 }
-.cart-img {
-  width: 150px;
+
+.cart-empty-img {
+  width: 250px;
+  margin-bottom: 28px;
+}
+
+.cart-empty-heading {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 24px 0;
+}
+
+.shop-now-btn {
+  background-color: #0b69ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.shop-now-btn:hover {
+  background-color: #0052cc;
+}
+
+/* Cart Content */
+.cart-content-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.cart-heading {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.remove-all-btn {
+  background-color: transparent;
+  border: 2px solid #e93535;
+  color: #e93535;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.remove-all-btn:hover {
+  background-color: #e93535;
+  color: #ffffff;
+}
+
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Order Total */
+.cart-order-total-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0 8px;
+  border-top: 2px solid #e2e8f0;
+  margin-top: 8px;
+}
+
+.order-total-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.order-total-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0b69ff;
+  margin: 0;
+}
+
+.cart-items-count {
+  text-align: right;
+  font-size: 15px;
+  color: #475569;
+  margin: 4px 0 20px;
+}
+
+.cart-items-count span {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+@media (max-width: 540px) {
+  .cart-page-container {
+    margin: 20px auto;
+    padding: 0 16px 40px;
+  }
+  .cart-heading { font-size: 20px; }
+  .cart-empty-img { width: 180px; }
+  .cart-empty-heading { font-size: 20px; }
 }

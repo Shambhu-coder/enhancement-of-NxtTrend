@@ -1,10 +1,10 @@
-// Write your code here
 import {Component} from 'react'
 import {Link} from 'react-router-dom'
 import Cookies from 'js-cookie'
 import {BsPlusSquare, BsDashSquare} from 'react-icons/bs'
 import Loader from 'react-loader-spinner'
 import SimilarProductItem from '../SimilarProductItem'
+import CartContext from '../../context/CartContext'
 
 import 'react-loader-spinner/dist/loader/css/react-spinner-loader.css'
 import Header from '../Header'
@@ -18,6 +18,8 @@ const apiStatusCons = {
 }
 
 class ProductItemDetails extends Component {
+  static contextType = CartContext
+
   state = {
     productDetails: {},
     similarProducts: [],
@@ -39,18 +41,13 @@ class ProductItemDetails extends Component {
     const jwtToken = Cookies.get('jwt_token')
 
     const options = {
-      headers: {
-        Authorization: `Bearer ${jwtToken}`,
-      },
+      headers: {Authorization: `Bearer ${jwtToken}`},
       method: 'GET',
     }
 
-    const requestUrl = `https://apis.ccbp.in/products/${id}`
-
-    const response = await fetch(requestUrl, options)
+    const response = await fetch(`https://apis.ccbp.in/products/${id}`, options)
     if (response.ok) {
       const data = await response.json()
-      const similarProducts = data.similar_products
       const mainProductDetails = {
         id: data.id,
         imageUrl: data.image_url,
@@ -62,8 +59,7 @@ class ProductItemDetails extends Component {
         rating: data.rating,
         availability: data.availability,
       }
-
-      const similarProductsList = similarProducts.map(each => ({
+      const similarProductsList = data.similar_products.map(each => ({
         id: each.id,
         imageUrl: each.image_url,
         title: each.title,
@@ -75,7 +71,6 @@ class ProductItemDetails extends Component {
         rating: each.rating,
         availability: each.availability,
       }))
-
       this.setState({
         productDetails: mainProductDetails,
         similarProducts: similarProductsList,
@@ -86,30 +81,27 @@ class ProductItemDetails extends Component {
     }
   }
 
+  increaseCount = () => {
+    this.setState(prevState => ({orderCount: prevState.orderCount + 1}))
+  }
+
+  decreaseCount = () => {
+    const {orderCount} = this.state
+    if (orderCount > 1) {
+      this.setState(prevState => ({orderCount: prevState.orderCount - 1}))
+    }
+  }
+
+  onClickAddToCart = () => {
+    const {addCartItem} = this.context
+    const {productDetails, orderCount} = this.state
+    const {id, imageUrl, title, price, brand} = productDetails
+    addCartItem({id, imageUrl, title, price, brand, quantity: orderCount})
+  }
+
   renderSuccessView = () => {
     const {productDetails, similarProducts, orderCount} = this.state
-    console.log(orderCount)
-    const {
-      imageUrl,
-      title,
-      price,
-      description,
-      brand,
-      totlaReviews,
-      rating,
-      availability,
-    } = productDetails
-
-    const increaseCount = () => {
-      this.setState(prevState => ({orderCount: prevState.orderCount + 1}))
-    }
-
-    const decreaseCount = () => {
-      const {orderCount} = this.state
-      if (orderCount > 1) {
-        this.setState(prevState => ({orderCount: prevState.orderCount - 1}))
-      }
-    }
+    const {imageUrl, title, price, description, brand, totlaReviews, rating, availability} = productDetails
 
     return (
       <div className="product-details-container">
@@ -131,18 +123,16 @@ class ProductItemDetails extends Component {
             </div>
             <p className="product-description">{description}</p>
             <p className="product-availability">
-              <span>Available: </span>
-              {availability}
+              <span>Available: </span>{availability}
             </p>
             <p className="product-brand">
-              <span>Brand: </span>
-              {brand}
+              <span>Brand: </span>{brand}
             </p>
             <div className="number-of-products-order">
               <button
                 className="plus-minus-button"
                 type="button"
-                onClick={decreaseCount}
+                onClick={this.decreaseCount}
                 data-testid="minus"
               >
                 <BsDashSquare />
@@ -151,13 +141,17 @@ class ProductItemDetails extends Component {
               <button
                 className="plus-minus-button"
                 type="button"
-                onClick={increaseCount}
+                onClick={this.increaseCount}
                 data-testid="plus"
               >
                 <BsPlusSquare />
               </button>
             </div>
-            <button type="button" className="add-to-cart">
+            <button
+              type="button"
+              className="add-to-cart"
+              onClick={this.onClickAddToCart}
+            >
               ADD TO CART
             </button>
           </div>
@@ -184,7 +178,7 @@ class ProductItemDetails extends Component {
     <div className="error-view-container">
       <img
         src="https://assets.ccbp.in/frontend/react-js/nxt-trendz-error-view-img.png"
-        alt="failure view"
+        alt="error view"
         className="error-view-img"
       />
       <h1 className="product-not-found">Product Not Found</h1>
@@ -199,14 +193,10 @@ class ProductItemDetails extends Component {
   renderAll = () => {
     const {apiStatus} = this.state
     switch (apiStatus) {
-      case apiStatusCons.success:
-        return this.renderSuccessView()
-      case apiStatusCons.inProgress:
-        return this.renderLoading()
-      case apiStatusCons.failure:
-        return this.renderFailureView()
-      default:
-        return null
+      case apiStatusCons.success: return this.renderSuccessView()
+      case apiStatusCons.inProgress: return this.renderLoading()
+      case apiStatusCons.failure: return this.renderFailureView()
+      default: return null
     }
   }
 
